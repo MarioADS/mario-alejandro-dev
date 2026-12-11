@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0e0f11;
+  --color-surface: #16181c;
+  --color-fg: #e7e5e4;
+  --color-muted: #a8a29e;
+  --color-subtle: #78716c;
+  --color-accent: #f59e0b;
+  --color-accent-soft: rgb(245 158 11 / 0.1);
+  --color-line: #27272a;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-muted);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Las secciones dejan espacio para la barra superior fija al navegar por ancla. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Entrada escalonada del encabezado al cargar. */
+  .intro > * {
+    animation: rise 0.6s var(--ease-out-soft) both;
+  }
+  .intro > :nth-child(2) { animation-delay: 40ms; }
+  .intro > :nth-child(3) { animation-delay: 80ms; }
+  .intro > :nth-child(4) { animation-delay: 120ms; }
+
+  /* Aparición al hacer scroll solo donde el navegador lo soporta; sin soporte el contenido se ve normal. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
